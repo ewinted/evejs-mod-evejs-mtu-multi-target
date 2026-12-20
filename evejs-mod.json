@@ -1,42 +1,43 @@
 {
   "author": {
-    "id": "au-mwgavqic5bay",
-    "keyId": "1f069ade6d68",
+    "id": "au-mxv663eisqx6",
+    "keyId": "9eed7c250f70",
     "name": "人家很纯洁"
   },
   "category": "玩法",
-  "changelog": "",
+  "changelog": "适配 EveJS 261130.2：默认同时牵引目标数提升到 8 个，多目标列表持久化到 customInfo 并在重启后自动恢复，拾取后默认自动打捞残骸；清单补充作者、完整性与 Ed25519 签名。",
   "conflicts": [],
   "delisted": false,
-  "description": "让移动牵引单元（MTU）同时牵引多个残骸/集装箱：默认最多 4 个（可在 config.json 调整），每个目标进入 2500 m 收集范围后各自转运战利品并松开，空位立即补选新的最近目标。保留原版权限校验、失败退避与容量判断；停用并重启服务端即恢复原版。",
+  "description": "让移动牵引单元（MTU）同时牵引多个残骸/集装箱：默认最多 8 个（可在 config.json 调整），每个目标进入 2500 m 收集范围后各自转运战利品并松开，空位立即补选新的最近目标。多目标列表持久化到 customInfo，服务端重启后自动恢复；默认对所有 MTU 类型在拾取后自动打捞残骸（可在 autoSalvageTypeIDs 限定）。保留原版权限校验、失败退避与容量判断；停用并重启服务端即恢复原版。",
   "displayName": "MTU 多目标牵引",
   "downloadUrls": [
     {
       "mirror": "github",
       "priority": 1,
-      "url": "https://github.com/ewinted/evejs-mod-evejs-mtu-multi-target/releases/download/v1.0.0/evejs-mtu-multi-target-1.0.0.zip"
+      "url": "https://github.com/ewinted/evejs-mod-evejs-mtu-multi-target/releases/download/v1.1.2/evejs-mtu-multi-target-1.1.2.zip"
     }
   ],
   "evejsVersions": [
-    "261108.1"
+    "261108.1",
+    "261130.2"
   ],
   "featured": false,
   "highlights": [],
   "history": [],
   "id": "evejs-mtu-multi-target",
-  "publishedAt": "2026-11-15",
+  "publishedAt": "2026-12-20",
   "readme": [
-    "- 只向 `server/src/services/ship/mobileTractorUnitRuntime.js` 末尾追加同作用域代码（`__evejsMods.register`，只追加不重写），不改数据库、不改客户端文件、不改磁盘上的服务端源码\n- 单目标字段 `tractorTargetID` 仍会回写第一个目标，旧代码与客户端展示保持兼容"
+    "- 只向两个服务端模块末尾追加同作用域代码（`__evejsMods.register`，只追加不重写）：\n  `server/src/services/ship/mobileTractorUnitRuntime.js` 与\n  `server/src/space/modules/salvagerRuntime.js`；\n  不改数据库、不改客户端文件、不改磁盘上的服务端源码\n- 单目标字段 `tractorTargetID` 仍会回写第一个目标，旧代码与客户端展示保持兼容；\n  原版清理流程把该字段置 0 时，多目标列表会一并清空"
   ],
   "repo": "https://github.com/ewinted/evejs-mod-evejs-mtu-multi-target",
   "requiresRestart": true,
-  "sha256": "4626ac5bfc0a6bc10a6d2053c56d6d567d9580944cbd475c168d67ea006fd9ad",
-  "sizeBytes": 15921,
+  "sha256": "39de06f94d0d2b6c70318605d52ae7f0f59aab80b6dbc9e25f72e13baf2a4682",
+  "sizeBytes": 32218,
   "tags": [
     "MTU",
     "牵引",
     "残骸",
     "打捞"
   ],
-  "version": "1.0.0"
+  "version": "1.1.2"
 }
